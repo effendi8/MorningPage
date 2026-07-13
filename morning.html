@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3E8ED9;
+    --blue-dark: #14294B;
+    --blue-light: #EAF4FC;
+    --quote-bg: #DCEEFB;
+    --text-dark: #14171A;
+    --text-muted: #5f6368;
+    --border: #E0E0E0;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 700;
+    color: var(--text-dark);
+    padding: 40px 20px;
+  }
+
+  .dashboard {
+    width: 100%;
+    max-width: 640px;
+    text-align: center;
+  }
+
+  .date {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
+
+  section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin: 0 0 16px 0;
+    font-weight: 600;
+  }
+
+  .priority-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .priority-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .priority-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--blue);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .priority-row input[type="text"] {
+    flex: 1;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: 1.05rem;
+    padding: 6px 4px;
+    background: transparent;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .priority-row input[type="text"]:focus {
+    border-bottom-color: var(--blue);
+  }
+
+  .priority-row input[type="text"].done {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .quote {
+    font-size: 1.75rem;
+    line-height: 1.3;
+    font-weight: 800;
+    color: var(--blue-dark);
+    text-align: center;
+    border: none;
+    background: var(--quote-bg);
+    padding: 40px 32px;
+    letter-spacing: -0.01em;
+  }
+
+  .quote p {
+    margin: 0;
+  }
+
+  .launchpad {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .launch-btn {
+    flex: 1;
+    min-width: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  }
+
+  .launch-btn:hover {
+    border-color: var(--blue);
+    box-shadow: 0 4px 12px rgba(62, 142, 217, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .launch-btn .icon {
+    font-size: 1.8rem;
+  }
+
+  @media (max-width: 480px) {
+    .date {
+      font-size: 1.7rem;
+    }
+    .launch-btn {
+      min-width: 100px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="dashboard">
+    <div class="date" id="date"></div>
+    <div class="subtitle">Let's make it count.</div>
+
+    <section>
+      <h2>Top 3 priorities</h2>
+      <div class="priority-row">
+        <input type="checkbox" id="check-0">
+        <input type="text" id="text-0" placeholder="Priority one...">
+      </div>
+      <div class="priority-row">
+        <input type="checkbox" id="check-1">
+        <input type="text" id="text-1" placeholder="Priority two...">
+      </div>
+      <div class="priority-row">
+        <input type="checkbox" id="check-2">
+        <input type="text" id="text-2" placeholder="Priority three...">
+      </div>
+    </section>
+
+    <section class="quote">
+      <p>"Vision without execution is hallucination."</p>
+    </section>
+
+    <section class="launchpad">
+      <a class="launch-btn" href="https://mail.google.com/mail" target="_blank" rel="noopener">
+        <span class="icon">✉️</span>
+        Gmail
+      </a>
+      <a class="launch-btn" href="https://app.slack.com/client" target="_blank" rel="noopener">
+        <span class="icon">💬</span>
+        Slack
+      </a>
+      <a class="launch-btn" href="https://sheets.google.com" target="_blank" rel="noopener">
+        <span class="icon">📊</span>
+        Google Sheets
+      </a>
+    </section>
+  </div>
+
+<script>
+  function todayKey() {
+    const d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+
+  document.getElementById("date").textContent = new Date().toLocaleDateString(undefined, {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+
+  const STORAGE_KEY = "morningDashboard";
+  const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  const today = todayKey();
+
+  let priorities = [
+    { text: "Finish Claude Code Course", done: false },
+    { text: "Send emails to Curiosity Theory guests", done: false },
+    { text: "Hire writing coach for SciFi Novel", done: false }
+  ];
+  if (stored && stored.date === today) {
+    priorities = stored.priorities;
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: today, priorities: priorities }));
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const textInput = document.getElementById("text-" + i);
+    const checkInput = document.getElementById("check-" + i);
+
+    textInput.value = priorities[i].text;
+    checkInput.checked = priorities[i].done;
+    if (priorities[i].done) textInput.classList.add("done");
+
+    textInput.addEventListener("input", () => {
+      priorities[i].text = textInput.value;
+      save();
+    });
+
+    checkInput.addEventListener("change", () => {
+      priorities[i].done = checkInput.checked;
+      textInput.classList.toggle("done", checkInput.checked);
+      save();
+    });
+  }
+</script>
+</body>
+</html>
